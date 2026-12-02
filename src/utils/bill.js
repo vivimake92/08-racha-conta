@@ -1,4 +1,4 @@
-export default function addTip(total, percent) {
+export function addTip(total, percent) {
   const result = total + (total * percent) / 100;
 
   // console.log(result);
@@ -7,3 +7,13 @@ export default function addTip(total, percent) {
 }
 
 // addTip(100, 10);
+
+export function formatCurrency(value) {
+  const result = "R$ " + value.toFixed(2).replace(".", ",");
+
+  //console.log(result);
+
+  return result;
+}
+
+//formatCurrency(99);
