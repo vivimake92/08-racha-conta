@@ -1,4 +1,4 @@
-import { addTip, formatCurrency, splitBill } from "./bill";
+import { addTip, formatCurrency, getSummary, splitBill } from "./bill";
 
 describe("Função addTip", () => {
   test("soma 10% de gorjeta em uma conta de 100 reais", () => {
@@ -30,4 +30,8 @@ describe("Valor em R$", () => {
 
 test("Divide 100 para 3 pessoas", () => {
   expect(splitBill(100, 3)).toBeCloseTo(33.33);
+});
+
+test("Monta o resumo de 2000 reais para 4 pessoas com 10% de gorjeta", () => {
+  expect(getSummary(2000, 4, 10)).toEqual({ total: 2200, share: 550 });
 });
