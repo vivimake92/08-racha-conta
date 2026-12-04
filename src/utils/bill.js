@@ -38,3 +38,15 @@ export function getSummary(total, people, percent) {
 }
 
 //getSummary(2000, 4, 10);
+
+export function getBillError(total, people) {
+  if (total <= 0) {
+    return "Informe o valor da conta";
+  }
+
+  if (people < 1) {
+    return "Informe pelo menos 1 pessoa";
+  }
+
+  return "";
+}

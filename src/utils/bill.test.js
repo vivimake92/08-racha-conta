@@ -1,4 +1,10 @@
-import { addTip, formatCurrency, getSummary, splitBill } from "./bill";
+import {
+  addTip,
+  formatCurrency,
+  getBillError,
+  getSummary,
+  splitBill,
+} from "./bill";
 
 describe("Função addTip", () => {
   test("soma 10% de gorjeta em uma conta de 100 reais", () => {
@@ -34,4 +40,18 @@ test("Divide 100 para 3 pessoas", () => {
 
 test("Monta o resumo de 2000 reais para 4 pessoas com 10% de gorjeta", () => {
   expect(getSummary(2000, 4, 10)).toEqual({ total: 2200, share: 550 });
+});
+
+describe("Função getBillError", () => {
+  test("Pede o valor quando a conta é zero", () => {
+    expect(getBillError(0, 2)).toBe("Informe o valor da conta");
+  });
+
+  test("Retorna vazio quando está tudo certo", () => {
+    expect(getBillError(500, 2)).toBe("");
+  });
+
+  test("Pede pelo menos uma pessoa", () => {
+    expect(getBillError(500, 0)).toBe("Informe pelo menos 1 pessoa");
+  });
 });
