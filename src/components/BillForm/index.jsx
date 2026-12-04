@@ -1,11 +1,15 @@
 import { useState } from "react";
 
+import { formatCurrency, getSummary } from "../../utils/bill";
+
 import styles from "./bill-form.module.css";
 
 export default function BillForm() {
   const [total, setTotal] = useState("");
   const [people, setPeople] = useState(2);
   const [percent, setPercent] = useState(10);
+
+  const summary = getSummary(Number(total), Number(people), Number(percent));
 
   return (
     <section className={styles.card}>
@@ -23,7 +27,7 @@ export default function BillForm() {
       </div>
 
       <div>
-        <label htmlFor="" className={styles.cardInput}>
+        <label htmlFor="people" className={styles.cardInput}>
           Pessoas
         </label>
         <input
@@ -60,8 +64,12 @@ export default function BillForm() {
       </div>
 
       <div className={styles.result}>
-        <p>Total com gorjeta</p>
-        <p>Cada pessoa paga</p>
+        <p>
+          Total com gorjeta <strong>{formatCurrency(summary.total)}</strong>
+        </p>
+        <p>
+          Cada pessoa paga <strong>{formatCurrency(summary.share)}</strong>
+        </p>
       </div>
     </section>
   );
