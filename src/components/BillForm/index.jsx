@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { formatCurrency, getSummary } from "../../utils/bill";
+import { formatCurrency, getBillError, getSummary } from "../../utils/bill";
 
 import styles from "./bill-form.module.css";
 
@@ -9,6 +9,7 @@ export default function BillForm() {
   const [people, setPeople] = useState(2);
   const [percent, setPercent] = useState(10);
 
+  const error = getBillError(total, people);
   const summary = getSummary(Number(total), Number(people), Number(percent));
 
   return (
@@ -63,14 +64,18 @@ export default function BillForm() {
         </button>
       </div>
 
-      <div className={styles.result}>
-        <p>
-          Total com gorjeta <strong>{formatCurrency(summary.total)}</strong>
-        </p>
-        <p>
-          Cada pessoa paga <strong>{formatCurrency(summary.share)}</strong>
-        </p>
-      </div>
+      {error != "" ? (
+        <p className={styles.alert}>{error}</p>
+      ) : (
+        <div className={styles.result}>
+          <p>
+            Total com gorjeta <strong>{formatCurrency(summary.total)}</strong>
+          </p>
+          <p>
+            Cada pessoa paga <strong>{formatCurrency(summary.share)}</strong>
+          </p>
+        </div>
+      )}
     </section>
   );
 }
