@@ -65,7 +65,9 @@ export default function BillForm() {
       </div>
 
       {error != "" ? (
-        <p className={styles.alert}>{error}</p>
+        <p className={styles.alert} role="alert">
+          {error}
+        </p>
       ) : (
         <div className={styles.result}>
           <p>
